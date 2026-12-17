@@ -6,7 +6,7 @@ analyse, résultat, unité, normes, antérieurs. Tout se fait dans le navigateur
 **Démo :** https://lescientifik.github.io/local_ocr/
 
 Les exemples proposés dans la démo sont **fictifs** : laboratoires, patients, médecins et valeurs sont inventés et générés par
-`synth/`. Vous pouvez aussi y déposer vos propres documents : ils restent sur votre ordinateur.
+`synth/` (dossier `exemples/`). Vous pouvez aussi y déposer vos propres documents : ils restent sur votre ordinateur.
 
 ## Confidentialité
 
@@ -25,12 +25,16 @@ node tools/build-engine.mjs    # moteur optimisé (Rust -> wasm32-unknown-unknow
 node build.mjs                 # dist/bilans.html
 npx tsc -p .                   # types
 npm test                       # tests (après la construction)
-node tools/site.mjs            # site de démo dans site/ (publié par .github/workflows/pages.yml sur main)
-node tools/demo.mjs            # la même démo en local sur http://127.0.0.1:8787
+node tools/demo.mjs            # la démo en local sur http://127.0.0.1:8787, comme GitHub Pages la sert
 ```
 
 Documents factices : `uv run synth/generate.py DOSSIER NB GRAINE`, puis `node synth/render.mjs DOSSIER`, puis
-`uv run synth/degrade.py DOSSIER`. Détails, mesures et choix : `CLAUDE.md` et `docs/`.
+`uv run synth/degrade.py DOSSIER`.
+
+La démo est servie par GitHub Pages directement depuis `main` (racine) : `index.html` affiche `dist/bilans.html` sans le
+modifier et y ajoute les boutons d'exemples. Après un changement de la page, il suffit de commiter `dist/bilans.html`.
+
+Détails, mesures et choix : `CLAUDE.md` et `docs/`.
 
 ## Licences tierces
 

@@ -12,8 +12,7 @@ node build.mjs                 # construit dist/bilans.html
 node bench/app-times.mjs       # temps de l'application complète avec chaque moteur (seul sur la machine)
 npx tsc -p .                   # types
 npm test                       # tests de fonctionnalités + application réelle dans Chrome en file:// (après build)
-node tools/site.mjs            # site de démo -> site/ (page + exemples fictifs de site/exemples/), publié par .github/workflows/pages.yml
-node tools/demo.mjs            # même démo servie en local sur 127.0.0.1:8787, pour essayer avant de publier
+node tools/demo.mjs            # démo en local sur 127.0.0.1:8787, identique à GitHub Pages (servi depuis main : index.html + dist/ + exemples/)
 node bench/run.mjs tiny small 8 1280 . --save bench/out/x   # OCR dans Chrome (DIRS="data/synth ..." pour choisir)
 node bench/score.ts bench/out/x . -v                        # précision du tableau, ligne par ligne
 pwsh -NoProfile -File bench/pin.ps1 P2 node bench/ab.mjs 3 baseline final   # vitesse, essais alternés (voir le rapport)
@@ -31,7 +30,7 @@ Série factice : `uv run synth/generate.py DOSSIER NB GRAINE`, puis `node synth/
   `tools/convert.py` conversion des modèles ; `src/words.ts` lignes vers mots, commun aux deux moteurs
 - `src/parse.ts` mots vers tableau (cœur des règles) ; `src/check.ts` cohérence et avertissements ; `src/catalog.ts` analyses et synonymes
 - `src/report.ts` fusion des documents, texte copié ; `src/store.ts` téléchargement et stockage du moteur ; `src/main.ts` interface
-- `synth/` documents factices ; `tools/examples.mjs` page de démo (boutons d'exemples), commune à `tools/site.mjs` et `tools/demo.mjs` ; `tools/real_*.py` extraits réels annotés à la main ; `bench/` mesures
+- `synth/` documents factices ; `index.html` démo GitHub Pages (enveloppe de `dist/bilans.html` avec boutons d'exemples) ; `tools/real_*.py` extraits réels annotés à la main ; `bench/` mesures
 
 ## Règles du projet
 
@@ -40,7 +39,7 @@ Série factice : `uv run synth/generate.py DOSSIER NB GRAINE`, puis `node synth/
 - Pour un chiffre honnête, générer une série avec une graine jamais utilisée (déjà vues : 1000, 5000, 9000, 20000, 31000, 64000).
 - Mesures de temps : toujours en séquentiel, par `bench/guard.mjs` (verrou), une minute au plus, chaque essai dans `bench/experiments.csv`. Toujours présenter séparément synthétique et réel.
 - Un réglage de lecture se juge sur `data/real_plus` et les grandes séries, jamais sur les 12 pages de tri seules.
-- `data/real*/` reste local : ni démo, ni publication. La démo publique n'utilise que nos documents factices (`site/exemples/`, graine 64000).
+- `data/real*/` reste local : ni démo, ni publication. La démo publique n'utilise que nos documents factices (`exemples/`, graine 64000).
 - Le dépôt est destiné à être public : aucune donnée personnelle, aucun contenu sous droits d'autrui. Composants tiers : `THIRD_PARTY_NOTICES.md`.
 - Ajouter une analyse : une ligne dans `src/catalog.ts`.
 

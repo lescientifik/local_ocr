@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Démo GitHub Pages (servie depuis main, racine) : affiche dist/bilans.html tel quel et y ajoute des boutons qui chargent
+     les bilans FICTIFS de exemples/. La page distribuée n'est pas modifiée ; seule cette enveloppe va chercher les exemples. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture de bilans biologiques : démo</title>
+<style>html,body,iframe{margin:0;border:0;width:100%;height:100%;display:block}</style>
+</head>
+<body>
+<iframe id="page" src="dist/bilans.html" title="Lecture de bilans biologiques"></iframe>
+<script>
+// Titre du bouton -> fichier de exemples/ (sans .pdf). Documents générés par synth/ (graine 64000), entièrement inventés.
+const EXAMPLES = {
+  'Labo de ville, gros grain': 'ville', 'Doubles unités, scan compressé': 'points', 'Scan très pâle': 'parentheses',
+  'Grille hospitalière, gros grain': 'grille', 'Fax noir et blanc': 'zebre', 'Bornes min et max séparées': 'minmax',
+};
+const frame = document.getElementById('page');
+frame.addEventListener('load', () => {
+  const win = frame.contentWindow, doc = frame.contentDocument;
+  document.title = doc.title || document.title;
+  const box = doc.createElement('div');
+  box.className = 'actions';
+  box.innerHTML = '<p class="note">Démo : exemples <b>fictifs</b> (laboratoires, patients et valeurs inventés). '
+    + 'Vos propres documents restent sur votre ordinateur. <a href="bilans.html" download>Télécharger la page</a> pour l\'utiliser hors ligne. '
+    + '<a href="https://github.com/lescientifik/local_ocr/blob/main/THIRD_PARTY_NOTICES.md" target="_top">Composants tiers et licences</a>.</p>';
+  for (const [title, name] of Object.entries(EXAMPLES)) {
+    const b = doc.createElement('button');
+    b.className = 'ghost'; b.textContent = title;
+    b.onclick = async () => {
+      // Lu ici, par l'enveloppe : la page elle-même n'a le droit de se connecter à rien.
+      const blob = await (await fetch('exemples/' + name + '.pdf')).blob();
+      const t = new win.DataTransfer(), input = doc.getElementById('files');
+      t.items.add(new win.File([blob], name + '.pdf', { type: 'application/pdf', lastModified: 0 }));
+      doc.getElementById('reset').click();
+      input.files = t.files; input.dispatchEvent(new win.Event('change'));
+    };
+    box.append(b);
+  }
+  doc.querySelector('#drop label').after(box);
+});
+</script>
+</body>
+</html>
