@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- Bundles third-party work: pdf.js (Mozilla, Apache-2.0), ONNX Runtime Web (Microsoft, MIT), PP-OCRv6 models (PaddlePaddle,
+     Apache-2.0, converted and pruned), OpenJPEG (BSD-2-Clause), PDFium JBIG2 (BSD-3-Clause), qcms (MIT). Notices: THIRD_PARTY_NOTICES.md. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The page may only talk to the hosts that serve the reading engine: documents cannot leave the computer. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; connect-src blob: https://huggingface.co https://*.hf.co https://cdn.jsdelivr.net">
+<title>Lecture de bilans biologiques</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="top">
+  <h1>Lecture de bilans</h1>
+  <p id="engine" class="engine" role="status"></p>
+  <button id="openSettings" class="ghost">Réglages</button>
+</header>
+
+<main>
+  <section id="setup" class="setup" hidden>
+    <h2>Installer le moteur initial</h2>
+    <p>La lecture se fait sur cet appareil : aucun document n'est envoyé. Ce moteur se télécharge une seule fois ; Chrome le garde ensuite en mémoire, même hors connexion. Le moteur optimisé, proposé dans les réglages, n'a besoin d'aucun téléchargement.</p>
+    <div class="actions"><button id="install" class="primary">Télécharger le moteur</button><button id="importPack" class="ghost">Importer un fichier moteur</button></div>
+    <div id="installBar" class="bar" hidden><span></span></div>
+    <p id="installNote" class="note" role="status"></p>
+  </section>
+
+  <section id="drop" class="drop">
+    <label for="files"><strong>Déposez un PDF ou des images</strong><span>ou touchez pour choisir. Tous les fichiers déposés ensemble concernent un même patient.</span></label>
+    <input id="files" type="file" multiple accept="application/pdf,image/*">
+    <ul id="list" class="files"></ul>
+    <div class="actions"><button id="run" class="primary" disabled>Lire les résultats</button><button id="reset" class="ghost" hidden>Vider</button><p id="status" class="note" role="status"></p></div>
+    <div id="runBar" class="bar" hidden><span></span></div>
+  </section>
+
+  <section id="results" hidden>
+    <div class="tools">
+      <h2 id="title"></h2>
+      <div class="seg" role="group" aria-label="Lignes affichées">
+        <button data-view="tous" aria-pressed="true">Tout</button><button data-view="favoris" aria-pressed="false">Favoris</button><button data-view="anormaux" aria-pressed="false">Hors normes</button><button data-view="verifier" aria-pressed="false">À vérifier</button>
+      </div>
+    </div>
+    <p id="mixed" class="alert" role="alert" hidden></p>
+    <div class="wrap"><table id="table"></table></div>
+    <p id="empty" class="note" hidden></p>
+  </section>
+</main>
+
+<footer id="copybar" class="copybar" hidden>
+  <div class="copyrow">
+    <output id="preview"></output>
+    <div class="copyside">
+      <select id="format" aria-label="Format de copie"><option value="compact">Une ligne</option><option value="lignes">Une ligne par valeur</option><option value="tableau">Tableau (Excel, Word)</option></select>
+      <button id="copy" class="primary">Copier</button>
+    </div>
+  </div>
+  <p id="copynote" class="note" role="status"></p>
+</footer>
+
+<dialog id="settings">
+  <form method="dialog">
+    <header><h2>Réglages</h2><button class="ghost" value="close">Fermer</button></header>
+    <fieldset>
+      <legend>Valeurs à présélectionner</legend>
+      <p class="note">Elles sont cochées d'office après chaque lecture.</p>
+      <input id="search" type="search" placeholder="Chercher une analyse" aria-label="Chercher une analyse">
+      <div id="favs" class="favs"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Texte copié</legend>
+      <label class="check"><input type="checkbox" data-opt="withDate"> Commencer par la date du bilan</label>
+      <label class="check"><input type="checkbox" data-opt="withNorms"> Ajouter les normes du laboratoire</label>
+      <label class="check"><input type="checkbox" data-opt="withPriors"> Ajouter les valeurs antérieures</label>
+      <label class="check"><input type="checkbox" data-opt="markAbnormal"> Signaler les valeurs hors normes (↑ ↓)</label>
+      <label class="line">Analyse donnée en deux unités <select id="units"><option value="premiere">garder la première</option><option value="seconde">garder la seconde</option><option value="toutes">garder les deux</option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>Moteur de lecture</legend>
+      <div id="modes"></div>
+      <div id="packTools"><div class="actions"><button type="button" id="exportPack" class="ghost">Exporter le moteur dans un fichier</button><button type="button" id="importPack2" class="ghost">Importer un fichier moteur</button><button type="button" id="clearEngine" class="ghost">Supprimer le moteur</button></div>
+      <p id="engineNote" class="note" role="status">Le fichier moteur sert à installer un ordinateur dont le réseau bloque le téléchargement.</p></div>
+    </fieldset>
+  </form>
+</dialog>
+<input id="packFile" type="file" hidden>
+<script>/*JS*/</script>
+</body>
+</html>

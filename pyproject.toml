@@ -1,0 +1,36 @@
+[project]
+name = "bilan-ocr"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
+    "pillow>=13.0.0",
+    "pymupdf>=2.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
+]
+granite = [
+    "pillow>=13.0.0",
+    "pymupdf>=2.2",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "transformers>=5.23.0",
+]
+
+[tool.ruff]
+line-length = 250
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "D1"]
+
+[tool.ruff.lint.per-file-ignores]
+"synth/generate.py" = ["E501"]
+
+[tool.ty.environment]
+extra-paths = ["synth"]
