@@ -29,11 +29,12 @@ frame.addEventListener('load', () => {
     const b = doc.createElement('button');
     b.className = 'ghost'; b.textContent = title;
     b.onclick = async () => {
+      // Vider d'abord : pendant le téléchargement, « Lire les résultats » ne relit pas l'exemple précédent.
+      doc.getElementById('reset').click();
       // Lu ici, par l'enveloppe : la page elle-même n'a le droit de se connecter à rien.
       const blob = await (await fetch('exemples/' + name + '.pdf')).blob();
       const t = new win.DataTransfer(), input = doc.getElementById('files');
       t.items.add(new win.File([blob], name + '.pdf', { type: 'application/pdf', lastModified: 0 }));
-      doc.getElementById('reset').click();
       input.files = t.files; input.dispatchEvent(new win.Event('change'));
     };
     box.append(b);
