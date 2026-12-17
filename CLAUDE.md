@@ -36,7 +36,7 @@ Série factice : `uv run synth/generate.py DOSSIER NB GRAINE`, puis `node synth/
 
 - **Priorité : zéro erreur silencieuse.** Une valeur douteuse est signalée, une valeur non lue reste vide. Jamais de valeur devinée.
 - Après tout changement de `src/parse.ts` : rejouer `bench/score.ts` sur les séries enregistrées et regarder « faux muets ».
-- Pour un chiffre honnête, générer une série avec une graine jamais utilisée (déjà vues : 1000, 5000, 9000, 20000, 31000, 64000).
+- Pour un chiffre honnête, générer une série avec une graine jamais utilisée (déjà vues : 1000, 5000, 9000, 20000, 31000, 64000, 77000).
 - Mesures de temps : toujours en séquentiel, par `bench/guard.mjs` (verrou), une minute au plus, chaque essai dans `bench/experiments.csv`. Toujours présenter séparément synthétique et réel.
 - Un réglage de lecture se juge sur `data/real_plus` et les grandes séries, jamais sur les 12 pages de tri seules.
 - `data/real*/` reste local : ni démo, ni publication. La démo publique n'utilise que nos documents factices (`exemples/`, graine 64000).

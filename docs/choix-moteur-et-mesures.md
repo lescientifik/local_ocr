@@ -73,6 +73,10 @@ Lecture des résultats :
 - Les extraits réels viennent d'une seule brochure publique (Actions Traitements, pages 45 à 55), redégradée par nos soins.
   Ce ne sont pas des scans d'origine. En « extrême », l'encre turquoise des normes est illisible même à l'œil.
 - Le faux muet restant : CRP 76,7 lue 76,2 par les deux modèles, sur un scan très pâle.
+- Série neuve n° 4 (17/12/2026, graine 77000, 40 documents, 84 pages, en-têtes de laboratoire fictifs) :
+  moteur optimisé 0 faux muet sur 1447 lignes (99,5 % de valeurs justes) ;
+  moteur initial (`bench/run.mjs tiny small`) 3 faux muets, tous sur un même document `zebre` pâle, où la décimale est perdue
+  (hématocrite 34,1 lu 34, VGM 98,2 lu 98, TCMH 25,2 lu 25). Non corrigé.
 
 ## Sécurités contre les erreurs silencieuses
 
